@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{pages[page][0]}} · Pet Care</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/css/style.css">
+<script defer src="/static/js/lucide.min.js"></script>
+{% if stats %}<script defer src="/static/js/chart.umd.min.js"></script>{% endif %}
+<script defer src="/static/js/main.js"></script></head>
+<body>
+<aside>
+<a class="logo" href="/"><i data-lucide="paw-print"></i>Pet Care</a>
+<small>เมนูหลัก</small>
+{% for k,(name,icon,add) in pages.items() %}
+<a class="nav {{'active' if page==k}}" href="{{'/' if k=='index' else '/'+k}}"><i data-lucide="{{icon}}"></i>{{name}}</a>
+{% endfor %}
+<footer><i data-lucide="hospital"></i><div>Pet Care Clinic<small>คลินิกสัตว์เลี้ยง</small></div></footer>
+</aside>
+<div id="shade"></div>
+<header><button id="menu" aria-label="เปิดเมนู"><i data-lucide="menu"></i></button>
+<strong>{{pages[page][0]}}</strong><span class="date"><i data-lucide="calendar-days"></i><time>{{today}}</time></span>
+<span class="avatar"><i data-lucide="user-round"></i></span><div class="profile">ผู้ดูแลระบบ<small>Pet Care Clinic</small></div></header>
+<main>{% block body %}
+<div class="row heading"><h1>{{pages[page][0]}}</h1><button data-add="{{page}}"><i data-lucide="plus"></i>{{pages[page][2]}}</button></div>
+<section><div class="tools"><label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="ค้นหา{{pages[page][0]}}..." aria-label="ค้นหา"></label>
+{% block filters %}{% endblock %}</div>
+<div class="row count"><span id="count"></span>{% block summary %}{% endblock %}</div>
+<div id="results"></div></section>
+{% endblock %}</main>
+<dialog><div class="row"><h2 id="title"></h2><button class="icon" onclick="this.closest('dialog').close()" aria-label="ปิด"><i data-lucide="x"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script id="config" type="application/json">{{ dict(page=page, pages=pages, data=data, labels=labels, forms=forms, opts=opts, history=history, today=today, stats=stats)|tojson }}</script>
+</body></html>

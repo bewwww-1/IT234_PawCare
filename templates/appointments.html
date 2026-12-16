@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block filters %}<input type="date" id="day" aria-label="วันที่นัด">{% for k,name in [('vet_id','สัตวแพทย์ทั้งหมด'),('status','ทุกสถานะ')] %}<select id="{{k}}" aria-label="{{name}}"><option value="">{{name}}</option>{% for id,title in opts[k].items() %}<option value="{{id}}">{{title}}</option>{% endfor %}</select>{% endfor %}<button class="light" id="toggle">ปฏิทิน</button>{% endblock %}

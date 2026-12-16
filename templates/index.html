@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="hero">
+<h1>ยินดีต้อนรับสู่ Pet Care</h1>
+<p>ภาพรวมการดูแลสัตว์เลี้ยงในคลินิกของคุณวันนี้</p>
+<div class="actions"><button data-add="appointments"><i data-lucide="calendar-plus"></i>สร้างนัดหมาย</button><button class="light" data-add="pets"><i data-lucide="plus"></i>เพิ่มสัตว์เลี้ยง</button></div>
+</div>
+<div class="metrics">
+{% for k,title,icon in [('pets','สัตว์เลี้ยงทั้งหมด','paw-print'),('owners','เจ้าของสัตว์เลี้ยง','users'),('veterinarians','สัตวแพทย์','stethoscope'),('appointments','นัดหมายวันนี้','calendar-days'),('treatments','รายได้เดือนนี้','wallet')] %}
+<a href="/{{k}}{{'?date='+today if k=='appointments' else ''}}" class="box"><b class="tone t{{loop.index0}}"><i data-lucide="{{icon}}"></i></b><div>{{title}}<strong>{{stats.counts[loop.index0]}}</strong></div></a>
+{% endfor %}</div>
+<div class="grid">
+<section><div class="row"><h2>รายได้ค่ารักษา</h2><small>6 เดือนล่าสุด · บาท</small></div><div class="plot"><canvas id="income"></canvas></div></section>
+<section><h2>สัดส่วนสัตว์เลี้ยง</h2><div class="distribution">
+{% if stats.species %}<div class="ring"><canvas id="species"></canvas><div><strong>{{stats.counts[0]}}</strong>ตัว</div></div><div id="legend"></div>
+{% else %}ยังไม่มีข้อมูลสัตว์เลี้ยง{% endif %}</div></section>
+<section><div class="row"><h2>นัดหมายล่าสุด</h2><a href="/appointments">ดูทั้งหมด <i data-lucide="arrow-up-right"></i></a></div><div id="results"></div></section>
+<section><div class="row"><h2>นัดหมายที่กำลังจะถึง</h2><a href="/appointments?calendar=1" aria-label="ปฏิทิน"><i data-lucide="calendar-range"></i></a></div>
+{% for a in upcoming %}
+<a class="next" href="/appointments?id={{a.appointment_id}}"><div>{{a.appointment_time}}<small>{{a.appointment_date[8:]}}/{{a.appointment_date[5:7]}}</small></div><div>{{a.pet_name}}<small>{{a.reason}} · {{a.vet}}</small></div><i data-lucide="chevron-right"></i></a>
+{% else %}<p>ไม่มีนัดหมายที่กำลังจะถึง</p>{% endfor %}</section>
+</div>{% endblock %}

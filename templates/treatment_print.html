@@ -1,0 +1,3 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ใบสรุปการรักษา #{{r.treatment_id}}</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body class="print"><section><h1>Pet Care Clinic</h1><h2>ใบสรุปการรักษา #{{r.treatment_id}}</h2><dl>
+{% for key in ['treatment_date','pet_name','owner','vet','diagnosis','treatment_detail','medication','treatment_cost'] %}<dt>{{labels[key]}}</dt><dd>{{'{:,.2f}'.format(r[key]) if key=='treatment_cost' else r[key] or '—'}}</dd>{% endfor %}</dl><button onclick="window.print()">พิมพ์ใบสรุป</button></section></body></html>
